@@ -89,7 +89,7 @@ static void *__slob_get_free_pages(gfp_t gfp, int order)
 
 static inline void __slob_free_pages(unsigned long kva, int order)
 {
-	free_pages(kva2page(kva), 1 << order);
+	free_pages(kva2page((void *)kva), 1 << order);
 }
 
 static void slob_free(void *b, int size);
@@ -217,12 +217,27 @@ kallocated(void)
 	return slob_allocated();
 }
 
-static int find_order(int size)
+// Free space cached by SLOB remains reusable, although PMM counts it as allocated.
+size_t kmalloc_free_bytes(void)
 {
-	int order = 0;
-	for (; size > 4096; size >>= 1)
-		order++;
-	return order;
+    bool intr_flag;
+    local_intr_save(intr_flag);
+    size_t bytes = 0;
+    slob_t *p = slobfree;
+    do {
+        bytes += p->units * SLOB_UNIT;
+        p = p->next;
+    } while (p != slobfree);
+    local_intr_restore(intr_flag);
+    return bytes;
+}
+
+static int find_order(size_t size)
+{
+    int order = 0;
+    size_t capacity = PAGE_SIZE;
+    while (capacity < size && order < KMALLOC_MAX_ORDER) { capacity <<= 1; order++; }
+    return capacity < size ? -1 : order;
 }
 
 static void *__kmalloc(size_t size, gfp_t gfp)
@@ -242,6 +257,7 @@ static void *__kmalloc(size_t size, gfp_t gfp)
 		return 0;
 
 	bb->order = find_order(size);
+	if (bb->order < 0) { slob_free(bb, sizeof(bigblock_t)); return NULL; }
 	bb->pages = (void *)__slob_get_free_pages(gfp, bb->order);
 
 	if (bb->pages)

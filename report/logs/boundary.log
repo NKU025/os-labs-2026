@@ -1,15 +1,24 @@
+METADATA:
 {
   "command": [
-    "make",
-    "qemu"
+    "/home/wyh/os-lab/tools/qemu-4.1.1/bin/qemu-system-riscv64",
+    "-machine",
+    "virt",
+    "-nographic",
+    "-bios",
+    "default",
+    "-device",
+    "loader,file=bin/ucore.img,addr=0x80200000"
   ],
-  "cwd": "/mnt/d/Courses/OS/.lab4-work/boundary",
+  "cwd": "/mnt/d/Courses/OS/.lab5-work/boundary",
   "exit": 0,
-  "timeout": false,
-  "input": "QEMU Ctrl-a x after debug monitor banner"
+  "input": "Ctrl-a x after monitor banner",
+  "checks": {
+    "boundary all pass.": true,
+    "init check memory pass.": true
+  }
 }
-
-STDOUT
+STDOUT:
 
 OpenSBI v0.4 (Jul  2 2019 11:53:53)
    ____                    _____ ____ _____
@@ -43,13 +52,13 @@ DTB init completed
 
 Special kernel symbols:
   entry  0xc020004a (virtual)
-  etext  0xc020400a (virtual)
-  edata  0xc0209030 (virtual)
-  end    0xc020d4e4 (virtual)
-Kernel executable memory footprint: 54KB
-memory management: best_fit_pmm_manager
-physical memory: [0x0000000080000000, 0x0000000088000000), size 0x8000000
-free memory: [0x000000008040e000, 0x0000000088000000), 31730 pages
+  etext  0xc02058fa (virtual)
+  edata  0xc02b99b0 (virtual)
+  end    0xc02bde54 (virtual)
+Kernel executable memory footprint: 760KB
+memory management: default_pmm_manager
+physical memory: [0x0000000080000000, 0x0000000088000000)
+managed end: 0x0000000088000000, free begin: 0x00000000804be000, free pages: 31554
 check_alloc_page() succeeded!
 check_pgdir() succeeded!
 check_boot_pgdir() succeeded!
@@ -57,18 +66,18 @@ use SLOB allocator
 kmalloc_init() succeeded!
 check_vma_struct() succeeded!
 check_vmm() succeeded.
-[Extra] page-table OOM rollback and absent removal PASS
-[Extra] fork allocation failure cleanup PASS
-[Extra] no runnable thread falls back to idle PASS
 ++ setup timer interrupts
-this initproc, pid = 1, name = "init"
-To U: "Hello world!!".
-To U: "en.., Bye, Bye. :)"
-kernel panic at kern/process/proc.c:208:
-    process exit!!.
+kernel_execve: pid = 2, name = "boundary".
+boundary: syscall, wait pointers, private fork PASS
+Page fault at 0x0000000000800588, cause 0xf, epc 0x00000000008007a8
+Page fault at 0x000000007fffffc0, cause 0xc, epc 0x000000007fffffc0
+boundary: read-only text and NX stack PASS
+boundary: user exec copies 7000-byte image before freeing old mm PASS
+boundary all pass.
+all user-mode processes have quit.
+init check memory pass.
+kernel panic at kern/process/proc.c:467:
+    initproc exit.
 
-Welcome to the kernel debug monitor!!
-Type 'help' for a list of commands.
-QEMU: Terminated
 
-STDERR
+STDERR:

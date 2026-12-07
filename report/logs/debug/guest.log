@@ -1,0 +1,71 @@
+(gdb) 
+>>> set pagination off
+(gdb) 
+>>> set confirm off
+(gdb) 
+>>> file bin/kernel
+Reading symbols from bin/kernel...
+(gdb) 
+>>> add-symbol-file obj/__user_hello.out
+add symbol table from file "obj/__user_hello.out"
+Reading symbols from obj/__user_hello.out...
+(gdb) 
+>>> target remote 127.0.0.1:51069
+Remote debugging using 127.0.0.1:51069
+0x0000000000001000 in ?? ()
+(gdb) 
+>>> break *8388758
+Breakpoint 1 at 0x800096: file user/libs/syscall.c, line 16.
+(gdb) 
+>>> continue
+Continuing.
+
+Breakpoint 1, syscall (p5=0, p4=0, p3=0, p2=0, p1=0, num=18) at user/libs/syscall.c:16
+16	    asm volatile("ecall" : "+r"(a0) : "r"(a1), "r"(a2), "r"(a3), "r"(a4), "r"(a5) : "memory");
+(gdb) 
+>>> info registers pc sp a0 a1
+pc             0x800096	0x800096 <sys_getpid+12>
+sp             0x7fffffe0	0x7fffffe0
+a0             0x12	18
+a1             0x0	0
+(gdb) 
+>>> delete 1
+(gdb) 
+>>> si
+0xffffffffc0200e0c in __alltraps () at kern/trap/trapentry.S:124
+124	    SAVE_ALL
+(gdb) 
+>>> info registers pc sp sepc scause
+pc             0xffffffffc0200e0c	0xffffffffc0200e0c <__alltraps+4>
+sp             0xffffffffc04b8000	0xffffffffc04b8000
+sepc           0x800096	8388758
+scause         0x8	8
+(gdb) 
+>>> tbreak *18446744072637910738
+Temporary breakpoint 2 at 0xffffffffc0200ed2: file kern/trap/trapentry.S, line 135.
+(gdb) 
+>>> continue
+Continuing.
+
+Temporary breakpoint 2, __trapret () at kern/trap/trapentry.S:135
+135	    sret
+(gdb) 
+>>> x/i $pc
+=> 0xffffffffc0200ed2 <__trapret+90>:	sret
+(gdb) 
+>>> info registers pc sp a0 sepc sstatus
+pc             0xffffffffc0200ed2	0xffffffffc0200ed2 <__trapret+90>
+sp             0x7fffffe0	0x7fffffe0
+a0             0x2	2
+sepc           0x80009a	8388762
+sstatus        0x8000000000046020	-9223372036854489056
+(gdb) 
+>>> si
+sys_getpid () at user/libs/syscall.c:17
+17	    return (int)a0;
+(gdb) 
+>>> info registers pc sp a0
+pc             0x80009a	0x80009a <sys_getpid+16>
+sp             0x7fffffe0	0x7fffffe0
+a0             0x2	2
+(gdb) 

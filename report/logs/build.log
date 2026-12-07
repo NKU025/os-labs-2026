@@ -1,15 +1,15 @@
+METADATA:
 {
-  "label": "MODIFIED",
+  "label": "FINAL_BUILD",
   "command": [
     "make",
     "-j1"
   ],
-  "cwd": "/mnt/d/Courses/OS/lab4/code",
+  "cwd": "/mnt/d/Courses/OS/lab5/code",
   "exit": 0,
-  "elapsed": 3.025
+  "elapsed": 8.284
 }
-
-STDOUT
+STDOUT:
 + cc kern/init/entry.S
 + cc kern/init/init.c
 + cc kern/libs/readline.c
@@ -32,49 +32,40 @@ STDOUT
 + cc kern/process/proc.c
 + cc kern/process/switch.S
 + cc kern/schedule/sched.c
++ cc kern/syscall/syscall.c
 + cc libs/hash.c
 + cc libs/printfmt.c
++ cc libs/rand.c
 + cc libs/string.c
++ cc user/badarg.c
++ cc user/libs/initcode.S
++ cc user/libs/panic.c
++ cc user/libs/stdio.c
++ cc user/libs/syscall.c
++ cc user/libs/ulib.c
++ cc user/libs/umain.c
++ cc user/badsegment.c
++ cc user/divzero.c
++ cc user/exit.c
++ cc user/faultread.c
++ cc user/faultreadkernel.c
++ cc user/forktest.c
++ cc user/forktree.c
++ cc user/hello.c
++ cc user/pgdir.c
++ cc user/softint.c
++ cc user/spin.c
++ cc user/testbss.c
++ cc user/waitkill.c
++ cc user/yield.c
 + ld bin/kernel
 riscv64-unknown-elf-objcopy bin/kernel --strip-all -O binary bin/ucore.img
 
-STDERR
-kern/mm/kmalloc.c: In function '__slob_free_pages':
-kern/mm/kmalloc.c:92:22: warning: passing argument 1 of 'kva2page' makes pointer from integer without a cast [-Wint-conversion]
-   92 |  free_pages(kva2page(kva), 1 << order);
-      |                      ^~~
-      |                      |
-      |                      long unsigned int
-In file included from kern/mm/kmalloc.c:7:
-kern/mm/pmm.h:117:16: note: expected 'void *' but argument is of type 'long unsigned int'
-  117 | kva2page(void *kva)
-      |          ~~~~~~^~~
-riscv64-unknown-elf-ld: removing unused section '.rodata.__warn.str1.8' in file 'obj/kern/debug/panic.o'
-riscv64-unknown-elf-ld: removing unused section '.text.__warn' in file 'obj/kern/debug/panic.o'
-riscv64-unknown-elf-ld: removing unused section '.text.is_kernel_panic' in file 'obj/kern/debug/panic.o'
-riscv64-unknown-elf-ld: removing unused section '.text.kbd_intr' in file 'obj/kern/driver/console.o'
-riscv64-unknown-elf-ld: removing unused section '.text.serial_intr' in file 'obj/kern/driver/console.o'
-riscv64-unknown-elf-ld: removing unused section '.text.pic_enable' in file 'obj/kern/driver/picirq.o'
-riscv64-unknown-elf-ld: removing unused section '.text.slob_init' in file 'obj/kern/mm/kmalloc.o'
-riscv64-unknown-elf-ld: removing unused section '.text.slob_allocated' in file 'obj/kern/mm/kmalloc.o'
-riscv64-unknown-elf-ld: removing unused section '.text.kallocated' in file 'obj/kern/mm/kmalloc.o'
-riscv64-unknown-elf-ld: removing unused section '.text.ksize' in file 'obj/kern/mm/kmalloc.o'
-riscv64-unknown-elf-ld: removing unused section '.text.tlb_invalidate' in file 'obj/kern/mm/pmm.o'
-riscv64-unknown-elf-ld: removing unused section '.rodata.print_vma.str1.8' in file 'obj/kern/mm/vmm.o'
-riscv64-unknown-elf-ld: removing unused section '.text.print_vma' in file 'obj/kern/mm/vmm.o'
-riscv64-unknown-elf-ld: removing unused section '.rodata.print_mm.str1.8' in file 'obj/kern/mm/vmm.o'
-riscv64-unknown-elf-ld: removing unused section '.text.print_mm' in file 'obj/kern/mm/vmm.o'
-riscv64-unknown-elf-ld: removing unused section '.text.mm_create' in file 'obj/kern/mm/vmm.o'
-riscv64-unknown-elf-ld: removing unused section '.text.vma_create' in file 'obj/kern/mm/vmm.o'
-riscv64-unknown-elf-ld: removing unused section '.text.mm_destroy' in file 'obj/kern/mm/vmm.o'
-riscv64-unknown-elf-ld: removing unused section '.text.set_proc_name' in file 'obj/kern/process/proc.o'
-riscv64-unknown-elf-ld: removing unused section '.text.get_proc_name' in file 'obj/kern/process/proc.o'
-riscv64-unknown-elf-ld: removing unused section '.text.find_proc' in file 'obj/kern/process/proc.o'
-riscv64-unknown-elf-ld: removing unused section '.text.sprintputch' in file 'obj/libs/printfmt.o'
-riscv64-unknown-elf-ld: removing unused section '.text.snprintf' in file 'obj/libs/printfmt.o'
-riscv64-unknown-elf-ld: removing unused section '.text.vsnprintf' in file 'obj/libs/printfmt.o'
-riscv64-unknown-elf-ld: removing unused section '.text.strncpy' in file 'obj/libs/string.o'
-riscv64-unknown-elf-ld: removing unused section '.text.strfind' in file 'obj/libs/string.o'
-riscv64-unknown-elf-ld: removing unused section '.text.strtol' in file 'obj/libs/string.o'
-riscv64-unknown-elf-ld: removing unused section '.text.memmove' in file 'obj/libs/string.o'
-riscv64-unknown-elf-ld: removing unused section '.text.memcmp' in file 'obj/libs/string.o'
+STDERR:
+user/testbss.c: In function 'main':
+user/testbss.c:29:13: warning: array subscript 1049600 is above array bounds of 'uint32_t[1048576]' {aka 'unsigned int[1048576]'} [-Warray-bounds]
+   29 |     bigarray[ARRAYSIZE + 1024] = 0;
+      |     ~~~~~~~~^~~~~~~~~~~~~~~~~~
+user/testbss.c:6:10: note: while referencing 'bigarray'
+    6 | uint32_t bigarray[ARRAYSIZE];
+      |          ^~~~~~~~
