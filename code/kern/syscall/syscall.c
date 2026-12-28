@@ -7,6 +7,7 @@
 #include <assert.h>
 #include <console.h>
 #include <error.h>
+#include <clock.h>
 
 static int sys_exit(uint64_t arg[]);
 static int sys_fork(uint64_t arg[]);
@@ -18,7 +19,20 @@ static int sys_getpid(uint64_t arg[]);
 static int sys_putc(uint64_t arg[]);
 static int sys_pgdir(uint64_t arg[]);
 
+static int sys_gettime(uint64_t arg[])
+{
+    return (int)(ticks * 10);
+}
+
+static int sys_lab6_set_priority(uint64_t arg[])
+{
+    lab6_set_priority((uint32_t)arg[0]);
+    return 0;
+}
+
 static int (*syscalls[])(uint64_t arg[]) = {
+    [SYS_gettime]           sys_gettime,
+    [SYS_lab6_set_priority] sys_lab6_set_priority,
     [SYS_exit]              sys_exit,
     [SYS_fork]              sys_fork,
     [SYS_wait]              sys_wait,

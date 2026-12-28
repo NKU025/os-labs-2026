@@ -3,7 +3,7 @@
 #include <string.h>
 #include <default_pmm.h>
 
-//lab2 请补充你在lab2中的代码
+//lab2 最佳适应分配器的空闲链表和空闲页计数
 free_area_t free_area;
 #define free_list (free_area.free_list)
 #define nr_free (free_area.nr_free)
@@ -194,7 +194,7 @@ basic_check(void)
     free_page(p2);
 }
 
-// below code is used to check the first fit allocation algorithm (your EXERCISE 1)
+// Check page allocation, release and coalescing with the active allocator.
 // NOTICE: You SHOULD NOT CHANGE basic_check, default_check functions!
 static void
 default_check(void)

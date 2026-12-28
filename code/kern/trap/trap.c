@@ -1,3 +1,4 @@
+#include <proc.h>
 #include <defs.h>
 #include <mmu.h>
 #include <memlayout.h>
@@ -95,7 +96,7 @@ void print_regs(struct pushregs *gpr)
 
 extern struct mm_struct *check_mm_struct;
 
-//lab3 请补充你在lab3中的代码
+//lab3 同步异常处理
 /* 取触发异常的指令长度：压缩指令 2 字节，标准指令 4 字节 */
 static uintptr_t
 trap_insn_len(uintptr_t epc)
@@ -104,6 +105,7 @@ trap_insn_len(uintptr_t epc)
     return (insn & 0x3) == 0x3 ? 4 : 2;
 }
 
+//lab6 function1-2 2412509 / 2413446 update interrupt_handler
 void interrupt_handler(struct trapframe *tf)
 {
     uintptr_t cause = tf->cause & ~((uintptr_t)1 << 63);
@@ -113,11 +115,8 @@ void interrupt_handler(struct trapframe *tf)
         // 设置下一次时钟事件，保证时钟中断持续产生
         clock_set_next_event();
         ticks++;
-        if (ticks % TICK_NUM == 0)
-        {
-            print_ticks();
-            // 时间片用完，标记当前进程需要重新调度，实现用户态抢占
-            if (current != NULL) current->need_resched = 1;
+        if (current != NULL) {
+            sched_class_proc_tick(current);
         }
         break;
     case IRQ_S_SOFT:

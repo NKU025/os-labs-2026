@@ -123,7 +123,7 @@ _restore_context:
 __alltraps:
     SAVE_ALL
 
-    #lab3:填写你在lab3中实现的代码
+    #lab3: 将保存现场的栈顶地址作为 trap 的第一个参数
     # sp should be the same as before "jal trap"
     move a0, sp
     jal trap

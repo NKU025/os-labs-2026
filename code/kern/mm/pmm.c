@@ -88,7 +88,7 @@ size_t nr_free_pages(void)
     return ret;
 }
 
-//lab2 请补充你在lab2中的代码
+//lab2 计算内核物理地址范围，初始化可用物理页
 #define KERNEL_BEGIN_PADDR (KERNBASE - PHYSICAL_MEMORY_OFFSET)
 #define PHYSICAL_MEMORY_END (KERNTOP - PHYSICAL_MEMORY_OFFSET)
 
@@ -364,7 +364,7 @@ int copy_range(pde_t *to, pde_t *from, uintptr_t start, uintptr_t end, bool shar
 }
 
 
-//lab4 请补充你在lab4中的代码
+//lab4 建立或更新页映射，维护物理页引用计数
 // page_insert - insert a page into the page table at linear address la
 int page_insert(pde_t *pgdir, struct Page *page, uintptr_t la, uint32_t perm)
 {

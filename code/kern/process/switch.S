@@ -1,6 +1,6 @@
 #include <riscv.h>
 
-//lab4 请补充你在lab4中的代码
+//lab4 保存当前内核上下文，恢复目标进程的上下文
     .text
     .globl switch_to
     .align 2

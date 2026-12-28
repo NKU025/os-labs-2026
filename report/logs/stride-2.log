@@ -1,23 +1,3 @@
-METADATA:
-{
-  "command": [
-    "/home/wyh/os-lab/tools/qemu-4.1.1/bin/qemu-system-riscv64",
-    "-machine",
-    "virt",
-    "-nographic",
-    "-bios",
-    "default",
-    "-device",
-    "loader,file=bin/ucore.img,addr=0x80200000"
-  ],
-  "cwd": "/mnt/d/Courses/OS/.lab5-work/normal",
-  "exit": 0,
-  "input": "Ctrl-a x after monitor banner",
-  "checks": {
-    "init check memory pass.": true
-  }
-}
-STDOUT:
 
 OpenSBI v0.4 (Jul  2 2019 11:53:53)
    ____                    _____ ____ _____
@@ -39,6 +19,14 @@ Runtime SBI Version    : 0.1
 
 PMP0: 0x0000000080000000-0x000000008001ffff (A)
 PMP1: 0x0000000000000000-0xffffffffffffffff (A,R,W,X)
+(THU.CST) os is loading ...
+
+Special kernel symbols:
+  entry  0xc020004a (virtual)
+  etext  0xc0206132 (virtual)
+  edata  0xc02cc940 (virtual)
+  end    0xc02d0e20 (virtual)
+Kernel executable memory footprint: 836KB
 DTB Init
 HartID: 0
 DTB Address: 0x82200000
@@ -47,17 +35,9 @@ Physical Memory from DTB:
   Size: 0x0000000008000000 (128 MB)
   End:  0x0000000087ffffff
 DTB init completed
-(THU.CST) os is loading ...
-
-Special kernel symbols:
-  entry  0xc020004a (virtual)
-  etext  0xc02058fa (virtual)
-  edata  0xc02acf20 (virtual)
-  end    0xc02b13c4 (virtual)
-Kernel executable memory footprint: 709KB
 memory management: default_pmm_manager
 physical memory: [0x0000000080000000, 0x0000000088000000)
-managed end: 0x0000000088000000, free begin: 0x00000000804b2000, free pages: 31566
+managed end: 0x0000000088000000, free begin: 0x00000000804d1000, free pages: 31535
 check_alloc_page() succeeded!
 check_pgdir() succeeded!
 check_boot_pgdir() succeeded!
@@ -65,29 +45,30 @@ use SLOB allocator
 kmalloc_init() succeeded!
 check_vma_struct() succeeded!
 check_vmm() succeeded.
+sched class: stride_scheduler
 ++ setup timer interrupts
-kernel_execve: pid = 2, name = "waitkill".
-wait child 1.
-child 2.
-child 1.
-100 ticks
-100 ticks
-100 ticks
-100 ticks
-100 ticks
-100 ticks
-kill parent ok.
-100 ticks
-100 ticks
-100 ticks
-100 ticks
-100 ticks
-100 ticks
-kill child1 ok.
+kernel_execve: pid = 2, name = "priority".
+set priority to 6
+main: fork ok,now need to wait pids.
+set priority to 5
+set priority to 4
+set priority to 3
+set priority to 2
+set priority to 1
+child pid 4, acc 688000, time 2010
+child pid 6, acc 1200000, time 2020
+child pid 7, acc 1584000, time 2030
+child pid 5, acc 980000, time 2040
+child pid 3, acc 352000, time 2050
+main: pid 3, acc 352000, time 2060
+main: pid 4, acc 688000, time 2060
+main: pid 5, acc 980000, time 2070
+main: pid 6, acc 1200000, time 2080
+main: pid 7, acc 1584000, time 2080
+main: wait pids over
+sched result: 1 2 3 3 5
 all user-mode processes have quit.
 init check memory pass.
-kernel panic at kern/process/proc.c:467:
+kernel panic at kern/process/proc.c:473:
     initproc exit.
 
-
-STDERR:
